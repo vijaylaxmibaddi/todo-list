@@ -1,0 +1,53 @@
+/* .strike{
+    text-decoration: line-through;
+} */
+ .todo-card {
+  background: white;
+  padding: 15px 20px;
+  margin: 12px 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-2px);
+}
+
+.todo-text h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.todo-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: gray;
+}
+
+.todo-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.delete-btn {
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Completed Todo */
+.completed {
+  opacity: 0.5;
+}
+
+.completed h5,
+.completed p {
+  text-decoration: line-through;
+}

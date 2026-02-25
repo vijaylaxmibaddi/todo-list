@@ -1,12 +1,25 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Todos } from "./MyComponents/todos/todos";
+import { TodoItem } from './MyComponents/todo-item/todo-item';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from "./app.routes";
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  // imports:[CommonModule,],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  imports: [CommonModule, FormsModule, AppRoutingModule]
+
 })
-export class App {
-  protected readonly title = signal('cwh-todo-list');
+export class AppComponent{
+  title = 'cwh-todo-list';
+  constructor(){
+    setTimeout(() => {
+     this.title = "Changed title";
+    },2000);
+  }
 }

@@ -1,0 +1,46 @@
+<div class="container-fluid col-md-7">
+  <h1 class="text-center fw-bold mb-1">Todo List</h1>
+  <h6 class="text-muted text-center">
+    Total Tasks: {{ todos.length }}
+  </h6>
+  <p class="text-center text-muted "> Stay organized. Stay productive.</p>
+<app-add-todo (todoAdd)="addTodo($event)" ></app-add-todo>
+<div class="filters my-2 text-center">
+  <button 
+    class="btn btn-sm"
+    [ngClass]="filterMode === 'all' ? 'btn-primary' : 'btn-outline-primary'"
+    (click)="filterTodos('all')">
+    All ({{ todos.length }})
+  </button>
+
+  <button 
+    class="btn btn-sm"
+    [ngClass]="filterMode === 'active' ? 'btn-success' : 'btn-outline-success'"
+    (click)="filterTodos('active')">
+    Active ({{ getActiveCount() }})
+  </button>
+
+  <button 
+    class="btn btn-sm"
+    [ngClass]="filterMode === 'completed' ? 'btn-secondary' : 'btn-outline-secondary'"
+    (click)="filterTodos('completed')">
+    Completed ({{ getCompletedCount() }})
+  </button>
+
+  <button 
+  *ngIf="getCompletedCount() > 0"
+  class="btn btn-sm btn-danger "
+  (click)="clearCompleted()">
+  Clear Completed
+</button>
+
+</div>
+<h4>Your Todos</h4>
+<div *ngIf="this.todos.length===0; else elseBlock">No Todos to display</div>
+<ng-template #elseBlock>
+   <div *ngFor="let todo of getFilteredTodos(); index as i" @fadeIn>
+        <app-todo-item [todo]="todo" [i]="i" (todoDelete)="deleteTodo($event)" (todoCheckbox)="ToggleTodo($event)"></app-todo-item>
+    </div>
+</ng-template>
+</div>
+  
